@@ -1,0 +1,51 @@
+media:
+  input: assets
+  output: /assets
+  categories: [image]
+  rename: safe
+  maxsize: 5MB
+content:
+  - name: website
+    label: Homepage and About
+    type: file
+    path: content/site.json
+    fields:
+      - { name: hero_copy, label: Homepage introduction, type: text }
+      - { name: hero_left, label: Left homepage photo, type: image }
+      - { name: hero_right, label: Right homepage photo, type: image }
+      - { name: photography_cover, label: Photography cover, type: image }
+      - { name: film_cover, label: Film cover, type: image }
+      - { name: about_copy, label: About text, type: text }
+      - { name: contact_email, label: Public contact email (optional), type: string }
+  - name: photography
+    label: Photography collections
+    type: file
+    path: content/photography.json
+    fields:
+      - name: collections
+        label: Collections
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Collection title, type: string, required: true }
+          - { name: description, label: Description, type: text }
+          - name: photos
+            label: Photos
+            type: image
+            options:
+              multiple: true
+              extensions: [jpg, jpeg, png, webp, avif]
+  - name: films
+    label: Film and editing projects
+    type: file
+    path: content/films.json
+    fields:
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Project title, type: string, required: true }
+          - { name: description, label: Project description or credits, type: text }
+          - { name: thumbnail, label: Thumbnail, type: image }
+          - { name: video_url, label: YouTube or Vimeo video URL, type: string, required: true }
