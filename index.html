@@ -20,9 +20,9 @@
 <div class="hero-photo left-print"><div class="photo prairie" role="img" aria-label="Snowy Minnesota prairie at dusk"></div></div>
 <div class="hero-brand">
 <h1 class="sr-only">Snow Can Creative Studio</h1>
-<img class="hero-logo" src="assets/logo.png" alt="Snow Can — pine sapling growing in a vintage tin can">
+<img class="hero-logo" src="assets/logo.webp" alt="Snow Can — pine sapling growing in a vintage tin can">
 <div class="studio-title">Creative Studio</div>
-<p>Photography. Film. Storytelling.<br>Independent work by Sean Patrick.</p>
+<p id="hero-copy">Photography. Film. Storytelling.<br>Independent work by Sean Patrick.</p>
 <a href="#work" class="button">Explore the work</a>
 </div>
 <div class="hero-photo right-print"><div class="photo camera" role="img" aria-label="A filmmaker behind a cinema camera in a field"></div></div>
@@ -32,21 +32,23 @@
 <div class="project-grid">
 <a class="project" href="#photography"><div class="print"><div class="photo lake" role="img" aria-label="Black and white photograph of a wooded lakeshore"></div></div><h3>Photography</h3><p>People, places &amp; the in-between</p></a>
 <a class="project" href="#film"><div class="print"><div class="photo camera" role="img" aria-label="Filmmaker operating a cinema camera in a field"></div></div><h3>Film &amp; Editing</h3><p>Moving images &amp; visual storytelling</p></a>
-</div><p class="preview-note">Illustrative portfolio imagery for this design preview.</p></div></section>
+</div><p class="preview-note" id="work-preview-note">Illustrative portfolio imagery for this design preview.</p></div></section>
 <section id="photography" class="gallery content">
 <div class="heading-row"><h2>Still moments.</h2><p class="label">Photography</p></div>
-<div class="gallery-grid"><button class="photo lake" data-photo="lake" aria-label="View sample lakeshore photograph"></button><button class="photo prairie" data-photo="prairie" aria-label="View sample winter landscape"></button></div><p class="preview-note">Sample gallery · click an image to enlarge.</p>
+<div class="gallery-grid" id="photo-collections"><button class="photo lake" data-photo="lake" aria-label="View sample lakeshore photograph"></button><button class="photo prairie" data-photo="prairie" aria-label="View sample winter landscape"></button></div><p class="preview-note" id="gallery-note">Sample gallery · click an image to enlarge.</p>
 </section>
 <section id="film" class="film content feature">
 <div class="print film-print"><div class="photo camera" role="img" aria-label="Filmmaker behind the scenes"></div></div>
 <div class="feature-info"><p class="label">Film &amp; editing</p><h2>Stories in<br>motion.</h2><p>Documentary storytelling, commercial production, creative editing and independent films.</p><a class="button" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@golfwell_tv">Explore GolfWell TV</a></div>
 </section>
+<section class="content film-projects" id="film-projects" hidden aria-label="Film projects"></section>
 <section id="about" class="about">
-<div class="content about-inner"><img src="assets/sapling.png" alt="Snow Can engraved pine sapling illustration"><div><p class="label">About the studio</p><h2>Small things.<br>Deep roots.</h2><p>Snow Can is an independent creative studio in Minnesota, home to the photography, film and editing work of Sean Patrick.</p><p>Contact details will be added when the portfolio is ready for launch.</p></div></div>
+<div class="content about-inner"><img src="assets/sapling.webp" alt="Snow Can engraved pine sapling illustration"><div><p class="label">About the studio</p><h2>Small things.<br>Deep roots.</h2><p id="about-copy">Snow Can is an independent creative studio in Minnesota, home to the photography, film and editing work of Sean Patrick.</p><p id="contact-copy">Contact details will be added when the portfolio is ready for launch.</p></div></div>
 </section>
 </main>
 <footer><span>© <span id="year">2026</span> Snow Can</span><a href="#home">Back to top</a><span>Creative Studio · Minnesota</span></footer>
-<dialog id="lightbox"><button class="close" aria-label="Close image">×</button><div class="photo" id="large-photo" role="img"></div><p>Illustrative portfolio photograph</p></dialog>
+<dialog id="lightbox"><button class="close" aria-label="Close image">×</button><div class="photo" id="large-photo" role="img"></div><p id="photo-caption">Illustrative portfolio photograph</p></dialog>
 <script src="script.js"></script>
 </body>
 </html>
+
