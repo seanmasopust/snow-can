@@ -17,6 +17,7 @@ function setPhoto(el, path) {
   const safe = imagePath(path);
   if (!el || !safe) return false;
   el.classList.add('custom-photo');
+  if (el.getAttribute('role') === 'img' && !safe.includes('/sample-')) el.setAttribute('aria-label', el.closest('.film-print, .project[href="#film"]') ? 'Snow Can Creative film portfolio image' : 'Snow Can Creative portfolio photograph');
   el.style.backgroundImage = 'url("' + encodeURI(safe) + '")';
   return true;
 }
@@ -189,4 +190,5 @@ Promise.allSettled([
   ...(document.body.dataset.page === 'photography' ? [] : [loadData('content/site.json').then(applySettings), loadData('content/films.json').then(renderFilms)]),
   loadData('content/photography.json').then(renderPhotos).catch(() => { if(document.body.dataset.page === 'photography') document.querySelector('#photo-collections').textContent='Unable to load collections. Please refresh and try again.'; })
 ]);
+
 
