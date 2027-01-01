@@ -1,6 +1,11 @@
 {
   "projects": [
     {
+      "title": "Summer Walk",
+      "thumbnail": "/assets/screenshot-2027-01-01-at-1-06-02-pm.jpg",
+      "video_url": "https://youtu.be/Zkvh0MY7czE"
+    },
+    {
       "title": "Youtube Content",
       "thumbnail": "/assets/maxresdefault-2.webp",
       "video_url": "https://youtu.be/mIvA_MxHyyY"
