@@ -11,7 +11,7 @@ A static photography and film portfolio, connected to GitHub-backed Pages CMS.
 ## Content
 - Upload web-ready JPG/WebP photos through the image picker. Keep files reasonably small (roughly 300 KB–1 MB, 1600–2400 pixels) for faster viewing. The repo is public; only upload images you intend to publish.
 - Add collections and select multiple photos. The sample gallery stays visible until at least one collection contains an image.
-- Add a film project with a title, optional description and thumbnail, and an HTTPS YouTube or Vimeo video URL. Video providers host the video; uploads of large video files are not necessary.
+- Add a film project with a title, optional category, description and thumbnail, and an HTTPS YouTube or Vimeo video URL. Projects appear on film.html in CMS list order. Categories become filter buttons when supplied; uncategorized work remains visible under All projects. Video providers host the video; uploads of large video files are not necessary.
 - Replace the homepage photos and covers in Homepage and About; the sample imagery notice disappears once all four are replaced. The finalized brand logo stays fixed; the approved SVG artwork lives in assets/brand/.
 - Add a public contact email in Homepage and About if desired.
 

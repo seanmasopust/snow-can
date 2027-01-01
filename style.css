@@ -129,3 +129,20 @@ dialog::backdrop{background:rgba(37,37,34,.9)}
   .film-project iframe{min-height:200px}
   .contact-email{overflow-wrap:anywhere}
 }
+
+/* Dedicated Film & Editing portfolio — matches the photography page. */
+.film-page .film-projects{padding:0}
+.film-page .film-project-grid{gap:42px 28px;align-items:start}
+.film-page .film-project{min-width:0}
+.film-page .film-project-title{font-size:clamp(26px,3vw,36px);margin:17px 0 8px;overflow-wrap:anywhere}
+.film-page .film-project .film-category{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px;color:var(--tobacco)}
+.film-page .film-project p{overflow-wrap:anywhere}
+.film-page .film-project[hidden]{display:none}
+.film-categories button{background:transparent;min-height:44px;white-space:normal}
+.film-categories button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--paper)}
+.film-page .film-project button.video-link:focus-visible{outline-offset:4px}
+@media(max-width:700px){
+  .film-page .photo-page-heading h1{font-size:clamp(34px,10vw,54px)}
+  .film-page .film-project-grid{gap:32px}
+  .film-page .film-project .external-link{display:inline-flex;align-items:center;min-height:44px}
+}

@@ -48,6 +48,7 @@ content:
         fields:
           - { name: title, label: Project title, type: string, required: true }
           - { name: description, label: Project description or credits, type: text }
+          - { name: category, label: Optional category (e.g. Documentary, Commercial, YouTube), type: string }
           - { name: thumbnail, label: Thumbnail, type: image }
           - { name: video_url, label: YouTube or Vimeo video URL, type: string, required: true }
 
