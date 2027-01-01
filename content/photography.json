@@ -1,1 +1,17 @@
-{"collections":[]}
+{
+  "collections": [
+    {
+      "title": "2026",
+      "description": "Photos from 2026",
+      "photos": [
+        "/assets/dscf7412.jpg",
+        "/assets/dscf5626.jpg",
+        "/assets/dscf5531.jpg",
+        "/assets/dscf5736.jpg",
+        "/assets/dscf5804.jpg",
+        "/assets/dscf6086.jpg",
+        "/assets/dscf6776.jpg"
+      ]
+    }
+  ]
+}
