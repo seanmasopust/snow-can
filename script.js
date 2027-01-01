@@ -3,9 +3,19 @@ menu.addEventListener('click', () => {
   const open = menu.getAttribute('aria-expanded') !== 'true';
   menu.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open);
 });
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+function closeMenu() {
   menu.setAttribute('aria-expanded', 'false'); nav.classList.remove('open');
-}));
+}
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('click', e => {
+  if (menu.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !nav.contains(e.target)) closeMenu();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu(); menu.focus();
+  }
+});
+window.matchMedia('(max-width:820px)').addEventListener('change', closeMenu);
 const dialog = document.querySelector('#lightbox'), large = document.querySelector('#large-photo');
 const caption = document.querySelector('#photo-caption');
 function imagePath(path) {
@@ -175,7 +185,10 @@ function renderFilms(data) {
     play.append(make('span', '', 'Play video'));
     play.addEventListener('click', () => {
       const frame = make('iframe'); frame.title = project.title;
-      frame.src = info.embed; frame.allow = 'fullscreen; picture-in-picture; encrypted-media'; frame.allowFullscreen = true;
+      const embed = new URL(info.embed);
+      embed.searchParams.set('autoplay', '1');
+      if (embed.hostname === 'www.youtube-nocookie.com') embed.searchParams.set('playsinline', '1');
+      frame.src = embed.href; frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; frame.allowFullscreen = true;
       play.replaceWith(frame);
     }, {once:true});
     card.append(play, make('h3', '', project.title));
