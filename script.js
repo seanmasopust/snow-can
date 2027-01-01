@@ -23,7 +23,9 @@ function setPhoto(el, path) {
 function openPhoto(button) {
   large.className = 'photo';
   large.style.backgroundImage = '';
-  if (!setPhoto(large, button.dataset.image)) large.classList.add(button.dataset.photo || 'lake');
+  large.replaceChildren();
+  const path = imagePath(button.dataset.image);
+  if (path) {const img = document.createElement('img'); img.src=path; img.alt=''; large.append(img); large.classList.add('full-photo');} else large.classList.add(button.dataset.photo || 'lake');
   const label = button.dataset.caption || button.getAttribute('aria-label').replace(/^View /, '');
   large.setAttribute('aria-label', label); caption.textContent = label;
   dialog.showModal();
@@ -51,7 +53,7 @@ function applySettings(data) {
   if (typeof data.about_copy === 'string') document.querySelector('#about-copy').textContent = data.about_copy;
   setPhoto(document.querySelector('.left-print .photo'), data.hero_left);
   setPhoto(document.querySelector('.right-print .photo'), data.hero_right);
-  setPhoto(document.querySelector('.project[href="#photography"] .photo'), data.photography_cover);
+  setPhoto(document.querySelector('.project[href="photography.html"] .photo'), data.photography_cover);
   setPhoto(document.querySelector('.project[href="#film"] .photo'), data.film_cover);
   setPhoto(document.querySelector('.film-print .photo'), data.film_cover);
   const email = typeof data.contact_email === 'string' ? data.contact_email.trim() : '';
@@ -63,26 +65,78 @@ function applySettings(data) {
   const covers = [data.hero_left, data.hero_right, data.photography_cover, data.film_cover];
   if (covers.every(p => imagePath(p) && !p.includes('/sample-'))) document.querySelector('#work-preview-note').hidden = true;
 }
+function collectionEntries(data) {
+  const rows = Array.isArray(data.collections) ? data.collections : [];
+  const used = new Set();
+  return rows.filter(c => c && Array.isArray(c.photos) && c.photos.some(imagePath)).map(c => {
+    const name = c.title || 'Photography';
+    const base = name.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'collection';
+    let key = base, n=2;
+    while (used.has(key)) key = base + '-' + n++;
+    used.add(key);
+    return {...c, title:name, key, photos:c.photos.filter(imagePath)};
+  });
+}
+function collectionCard(collection, dedicated) {
+  const url = (dedicated ? '' : 'photography.html') + '#collection-' + collection.key;
+  const link = make('a', 'collection-card');
+  link.href = url;
+  const print = make('div', 'collection-cover print');
+  const photo = make('img');
+  photo.src = imagePath(collection.cover) || imagePath(collection.photos[0]); photo.alt = ''; photo.loading = 'lazy';
+  print.append(photo); link.append(print, make('h3', '', collection.title));
+  if (collection.description) link.append(make('p', 'collection-description', collection.description));
+  link.append(make('p', 'collection-count', collection.photos.length + (collection.photos.length === 1 ? ' photograph' : ' photographs')));
+  return link;
+}
 function renderPhotos(data) {
-  const collections = Array.isArray(data.collections) ? data.collections.filter(c => c && Array.isArray(c.photos) && c.photos.some(imagePath)) : [];
-  if (!collections.length) return;
+  const collections = collectionEntries(data);
   const gallery = document.querySelector('#photo-collections');
-  gallery.replaceChildren(); gallery.classList.add('has-collections');
-  for (const collection of collections) {
-    const section = make('section', 'photo-collection');
-    section.append(make('h3', '', collection.title || 'Photography'));
-    if (collection.description) section.append(make('p', 'collection-description', collection.description));
-    const grid = make('div', 'collection-grid');
-    for (const [i, path] of collection.photos.entries()) {
-      if (!imagePath(path)) continue;
-      const button = make('button', 'photo'); button.type = 'button';
-      button.dataset.image = path; button.dataset.caption = (collection.title || 'Photography') + ' — photo ' + (i + 1);
-      button.setAttribute('aria-label', 'View ' + button.dataset.caption);
-      setPhoto(button, path); grid.append(button);
-    }
-    section.append(grid); gallery.append(section);
+  const note = document.querySelector('#gallery-note');
+  const dedicated = document.body.dataset.page === 'photography';
+  if (!collections.length) {
+    if (dedicated) {gallery.replaceChildren(make('p', '', 'Photography collections will appear here once added.')); note.textContent='';}
+    return;
   }
-  document.querySelector('#gallery-note').textContent = 'Click any photograph to enlarge.';
+  function display() {
+    gallery.replaceChildren();
+    gallery.className = 'gallery-grid has-collections';
+    const selected = dedicated ? collections.find(c => location.hash === '#collection-' + c.key) : null;
+    if (dedicated) {
+      const tabs = document.querySelector('#collection-nav');
+      tabs.replaceChildren();
+      for (const c of [{title:'All collections',key:null},...collections]) {
+        const a=make('a','collection-tab',c.title);
+        a.href=c.key ? '#collection-'+c.key : '#all';
+        if ((selected?.key || null) === c.key) a.setAttribute('aria-current','page');
+        tabs.append(a);
+      }
+      tabs.hidden=false;
+    }
+    if (!selected) {
+      const grid=make('div','collection-card-grid');
+      for (const c of collections) grid.append(collectionCard(c,dedicated));
+      gallery.append(grid);
+      note.textContent='';
+      return;
+    }
+    const section=make('section','photo-collection');
+    section.append(make('h2','collection-heading',selected.title));
+    if(selected.description) section.append(make('p','collection-description',selected.description));
+    const grid=make('div','collection-grid');
+    for (const [i,path] of selected.photos.entries()) {
+      const button=make('button','photo gallery-photo');button.type='button';
+      button.dataset.image=path;
+      button.dataset.caption=selected.title+' — photo '+(i+1);
+      button.setAttribute('aria-label','View '+button.dataset.caption);
+      const img=make('img');img.src=imagePath(path);img.alt='';img.loading='lazy';button.append(img);
+      grid.append(button);
+    }
+    section.append(grid);gallery.append(section);
+    note.textContent='Click any photograph to enlarge.';
+  }
+  display();
+  if(dedicated) window.addEventListener('hashchange',display);
 }
 function videoInfo(raw) {
   try {
@@ -132,7 +186,7 @@ function renderFilms(data) {
   container.hidden = false;
 }
 Promise.allSettled([
-  loadData('content/site.json').then(applySettings),
-  loadData('content/photography.json').then(renderPhotos),
-  loadData('content/films.json').then(renderFilms)
+  ...(document.body.dataset.page === 'photography' ? [] : [loadData('content/site.json').then(applySettings), loadData('content/films.json').then(renderFilms)]),
+  loadData('content/photography.json').then(renderPhotos).catch(() => { if(document.body.dataset.page === 'photography') document.querySelector('#photo-collections').textContent='Unable to load collections. Please refresh and try again.'; })
 ]);
+

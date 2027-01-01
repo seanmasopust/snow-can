@@ -29,6 +29,7 @@ content:
         fields:
           - { name: title, label: Collection title, type: string, required: true }
           - { name: description, label: Description, type: text }
+          - { name: cover, label: Optional collection cover (defaults to first photo), type: image }
           - name: photos
             label: Photos
             type: image
@@ -49,3 +50,4 @@ content:
           - { name: description, label: Project description or credits, type: text }
           - { name: thumbnail, label: Thumbnail, type: image }
           - { name: video_url, label: YouTube or Vimeo video URL, type: string, required: true }
+
