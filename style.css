@@ -14,14 +14,13 @@
 
 
 /* Snow Can Creative — finalized brand identity, December 2026 */
-@font-face{font-family:"Snow Can Windsor";src:local("Windsor BT"),local("Windsor  BT"),local("WindsorBT");font-style:normal;font-weight:400 700;font-display:swap}
 @font-face{font-family:"Snow Can Fraunces";src:url("assets/brand/fraunces-bold.woff") format("woff");font-style:normal;font-weight:400 700;font-display:swap}
 @font-face{font-family:"Jost";src:url("assets/brand/jost-regular.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Jost";src:url("assets/brand/jost-bold.woff") format("woff");font-style:normal;font-weight:600 900;font-display:swap}
 :root{
   --paper:#EEEADF;--cream:#EEEADF;--green:#343C30;--ink:#252522;--logo-ink:#182A13;
   --rust:#A65D43;--tobacco:#87664D;--muted:#5D6256;--rule:#C6C3B7;--light:#F8F5ED;
-  --serif:"Snow Can Windsor","Snow Can Fraunces",Georgia,serif;
+  --serif:"Snow Can Fraunces",Georgia,serif;
   --sans:"Jost",Arial,Helvetica,sans-serif;
 }
 body{font:16px/1.6 var(--sans);background:var(--paper);color:var(--ink)}
