@@ -1,15 +1,34 @@
 {
   "collections": [
     {
-      "title": "2026",
-      "description": "Photos from 2026",
+      "title": "Nature",
+      "photos": [
+        "/assets/dscf9664.jpg",
+        "/assets/dscf7481.jpg",
+        "/assets/dscf5659.jpg",
+        "/assets/dscf5531.jpg",
+        "/assets/dscf5626.jpg",
+        "/assets/dscf6086.jpg"
+      ]
+    },
+    {
+      "title": "Golf",
+      "photos": [
+        "/assets/dscf7082.jpg",
+        "/assets/dscf8107.jpg",
+        "/assets/dscf9348.jpg",
+        "/assets/dscf9475.jpg",
+        "/assets/dscf9542.jpg"
+      ]
+    },
+    {
+      "title": "Vibes",
       "photos": [
         "/assets/dscf7412.jpg",
-        "/assets/dscf5626.jpg",
-        "/assets/dscf5531.jpg",
-        "/assets/dscf5736.jpg",
-        "/assets/dscf5804.jpg",
-        "/assets/dscf6086.jpg",
+        "/assets/dscf7402.jpg",
+        "/assets/dscf7940.jpg",
+        "/assets/dscf8347.jpg",
+        "/assets/dscf8429.jpg",
         "/assets/dscf6776.jpg"
       ]
     }
