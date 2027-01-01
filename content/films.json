@@ -1,1 +1,9 @@
-{"projects":[]}
+{
+  "projects": [
+    {
+      "title": "Youtube Content",
+      "thumbnail": "/assets/maxresdefault-2.webp",
+      "video_url": "https://youtu.be/mIvA_MxHyyY"
+    }
+  ]
+}
