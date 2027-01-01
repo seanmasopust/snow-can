@@ -1,0 +1,8 @@
+# Serve only the static site's public entry points and CMS content.
+/*
+!/index.html
+!/photography.html
+!/style.css
+!/script.js
+!/assets/
+!/content/
