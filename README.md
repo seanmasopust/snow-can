@@ -21,7 +21,7 @@ To test locally, use a static HTTP server; opening index.html directly as file:/
 
 
 ## Brand identity
-- Use the outlined Windsor BT / Jost logo SVGs in assets/brand/. No Windsor font file is distributed with the public site.
+- Use the outlined Fraunces Bold / Jost Bold logo SVGs in assets/brand/. These supersede the earlier proprietary-font lockups.
 - Canvas (#EEEADF), Pine (#343C30), Original Ink (#182A13), Charcoal (#252522), Tobacco (#87664D), and Rust (#A65D43) are the brand colors.
-- Jost is the utility and body font. Windsor BT is used only through a local installed font when available; the bundled OFL-licensed Fraunces is the display fallback. Add a licensed Windsor webfont only after confirming its web distribution rights.
+- Jost is the utility and body font. Fraunces Bold is the permanent display face, including headlines. Both are SIL Open Font License fonts; the notices are included alongside the webfonts.
 - The fonts shipped in assets/brand/ are subsetted WOFF files; their SIL Open Font License notices are included.
