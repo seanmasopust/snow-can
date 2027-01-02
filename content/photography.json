@@ -2,6 +2,7 @@
   "collections": [
     {
       "title": "Nature",
+      "cover": "/assets/dscf5363.jpg",
       "photos": [
         "/assets/dscf9664.jpg",
         "/assets/dscf7481.jpg",
@@ -35,7 +36,8 @@
         "/assets/dscf8844.jpg",
         "/assets/dscf8788.jpg",
         "/assets/dscf8898.jpg",
-        "/assets/dscf5736.jpg"
+        "/assets/dscf5736.jpg",
+        "/assets/dscf4902.jpg"
       ]
     }
   ]
